@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Herian Saputra</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --code-bg: #0b1120;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-secondary: #818cf8;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            padding: 18px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #334155;
+        }
+        header h1 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        section {
+            padding: 60px 10%;
+        }
+        .hero {
+            text-align: center;
+            padding: 85px 10% 70px;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+        }
+        .profile-pic {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            margin-bottom: 20px;
+            background-color: #1e293b;
+        }
+        .badge-campus {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+        .hero h2 {
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+        .hero p {
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 28px;
+            font-size: 1.05rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 11px 26px;
+            background: var(--accent);
+            color: #0f172a;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: transform 0.2s, opacity 0.3s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        h3.section-title {
+            font-size: 1.7rem;
+            margin-bottom: 28px;
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+        .card h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin-bottom: 14px;
+        }
+        .skill-list {
+            list-style: none;
+        }
+        .skill-list li {
+            margin-bottom: 12px;
+            padding-left: 18px;
+            position: relative;
+            color: #e2e8f0;
+            font-size: 0.94rem;
+        }
+        .skill-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .status-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .tags span {
+            display: inline-block;
+            background: #334155;
+            color: var(--text-main);
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+        pre {
+            background: var(--code-bg);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+        .code-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: var(--accent-secondary);
+            margin-bottom: 4px;
+        }
+        .hobby-box {
+            border-left: 4px solid var(--accent-secondary);
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #334155;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HerianSaputra.</h1>
+        <nav>
+            <a href="#tentang">Tentang</a>
+            <a href="#skills">Skills</a>
+            <a href="#koding">Contoh Kode</a>
+            <a href="#proyek">Latihan</a>
+            <a href="#hobi">Hobi & Seni</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="foto.jpeg" alt="Foto Profil Herian Saputra" class="profile-pic" onerror="this.style.display='none'">
+        <div>
+            <span class="badge-campus">Mahasiswa Semester 1 • Sistem Informasi • Universitas Pamulang</span>
+        </div>
+        <h2>Halo, Saya Herian Saputra</h2>
+        <p>Mahasiswa Sistem Informasi, yang saat ini sedang mempelajari logika pemrograman C++, perancangan basis data relasional SQL, jaringan komputer, serta konsep dasar kecerdasan buatan (AI).</p>
+        <a href="#koding" class="btn">Lihat Cuplikan Kode</a>
+    </section>
+
+    <section id="tentang">
+        <h3 class="section-title">Tentang Saya</h3>
+        <div class="card">
+            <p>Sebagai mahasiswa semester awal di Program Studi Sistem Informasi Universitas Pamulang, saya sedang membangun fondasi dalam berpikir algoritmik dan pengelolaan data. Saat ini saya aktif mempelajari penulisan kode terstruktur menggunakan C++ di lingkungan VS Code & MinGW, perancangan basis data menggunakan PostgreSQL dan DBeaver, simulasi topologi jaringan di Cisco Packet Tracer, serta konsep fundamental Artificial Intelligence.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h3 class="section-title">Fokus Pembelajaran & Soft Skill</h3>
+        <div class="grid-2">
+            <div class="card">
+                <h4>Hard Skills (Sedang Dipelajari)</h4>
+                <ul class="skill-list">
+                    <li><strong>Pemrograman C++</strong> <span class="status-tag">Dasar</span><br>Mempelajari variabel, percabangan (if-else, switch), perulangan, array 1D & matriks 3x3, serta struktur data <code>struct</code> dan <code>pointer</code>.</li>
+                    <li><strong>Basis Data & SQL</strong> <span class="status-tag">Dasar</span><br>Mempelajari perancangan ERD, DDL/DML, relasi Primary & Foreign Key, serta kueri dasar di PostgreSQL, DBeaver, dan Docker.</li>
+                    <li><strong>Jaringan Komputer</strong> <span class="status-tag">Dasar</span><br>Mempelajari konfigurasi IP dan simulasi topologi LAN multi-switch menggunakan Cisco Packet Tracer.</li>
+                    <li><strong>Konsep Dasar AI</strong> <span class="status-tag">Pengenalan</span><br>Memahami hierarki dan konsep fundamental Artificial Intelligence, Machine Learning, hingga Generative AI.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Soft Skills</h4>
+                <ul class="skill-list">
+                    <li><strong>Analytical & Algorithmic Thinking:</strong> Memecah masalah kompleks menjadi langkah-langkah logis yang terstruktur.</li>
+                    <li><strong>Kreativitas & Kepekaan Visual:</strong> Menggabungkan logika teknis dengan sudut pandang artistik dalam merancang tampilan maupun presentasi.</li>
+                    <li><strong>Kolaborasi & Diskusi Akademik:</strong> Aktif bertukar gagasan dan memberikan tanggapan konstruktif dalam forum diskusi perkuliahan.</li>
+                    <li><strong>Adaptabilitas & Rasa Ingin Tahu:</strong> Cepat menyesuaikan diri dengan lingkungan pengembangan baru maupun simulasi sistem.</li>
+                    <li><strong>Komunikasi Tertulis:</strong> Menyusun laporan praktikum dan materi presentasi secara jelas, autentik, dan mudah dipahami.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="koding">
+        <h3 class="section-title">Contoh Latihan Kode (C++ & SQL)</h3>
+        <div class="grid-2">
+            <div class="card">
+                <span class="code-label">C++ • Struct & Pointer</span>
+                <h4>Manajemen Data Karyawan</h4>
+                <p>Latihan penerapan struktur data <code>struct</code> yang diakses menggunakan variabel <code>pointer</code> (operator panah <code>-&gt;</code>) untuk mengelola data.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct Karyawan {
+    string nama;
+    string jabatan;
+    double gaji;
+};
+
+int main() {
+    Karyawan k1 = {"Herian Saputra", "System Analyst", 7500000};
+    Karyawan *ptr = &amp;k1;
+
+    cout &lt;&lt; "=== Data Karyawan ===" &lt;&lt; endl;
+    cout &lt;&lt; "Nama    : " &lt;&lt; ptr-&gt;nama &lt;&lt; endl;
+    cout &lt;&lt; "Jabatan : " &lt;&lt; ptr-&gt;jabatan &lt;&lt; endl;
+    cout &lt;&lt; "Gaji    : Rp" &lt;&lt; ptr-&gt;gaji &lt;&lt; endl;
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="card">
+                <span class="code-label">PostgreSQL • Relasi Tabel & DML</span>
+                <h4>Sistem Manajemen Database Laundry</h4>
+                <p>Latihan pembuatan tabel berelasi menggunakan <em>Primary Key</em> dan <em>Foreign Key</em> untuk mencatat transaksi pelanggan dan layanan laundry.</p>
+<pre><code>-- Membuat tabel pelanggan &amp; transaksi
+CREATE TABLE pelanggan (
+    id_pelanggan SERIAL PRIMARY KEY,
+    nama_pelanggan VARCHAR(100) NOT NULL,
+    no_hp VARCHAR(15)
+);
+
+CREATE TABLE transaksi_laundry (
+    id_transaksi SERIAL PRIMARY KEY,
+    id_pelanggan INT REFERENCES pelanggan(id_pelanggan),
+    jenis_layanan VARCHAR(50),
+    berat_kg DECIMAL(5,2),
+    total_harga INT
+);
+
+-- Menampilkan riwayat transaksi pelanggan
+SELECT p.nama_pelanggan, t.jenis_layanan, t.total_harga
+FROM transaksi_laundry t
+JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan;</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyek">
+        <h3 class="section-title">Latihan & Tugas Kuliah</h3>
+        <div class="grid-3">
+            <div class="card">
+                <h4>Program Pengolahan Array & Matriks</h4>
+                <p>Latihan aplikasi konsol C++ untuk pencarian data, pengurutan nilai, perhitungan statistik array 1D, serta operasi matriks 3x3.</p>
+                <div class="tags">
+                    <span>C++</span>
+                    <span>MinGW g++</span>
+                    <span>Algoritma</span>
+                </div>
+            </div>
+            <div class="card">
+                <h4>Skema Basis Data Laundry</h4>
+                <p>Latihan pembuatan skema relasional mulai dari DDL, pengisian data (INSERT), relasi antar-tabel, hingga manajemen pembersihan tabel di PostgreSQL.</p>
+                <div class="tags">
+                    <span>PostgreSQL</span>
+                    <span>DBeaver</span>
+                    <span>SQL</span>
+                </div>
+            </div>
+            <div class="card">
+                <h4>Simulasi Topologi Jaringan LAN</h4>
+                <p>Latihan perancangan jaringan lokal multi-PC dan multi-switch lengkap dengan konfigurasi alamat IP dan pengujian konektivitas PDU.</p>
+                <div class="tags">
+                    <span>Cisco Packet Tracer</span>
+                    <span>Networking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hobi">
+        <h3 class="section-title">Hobi & Apresiasi Seni</h3>
+        <div class="card hobby-box">
+            <h4>Bercerita Lewat Lukisan & Karya Seni</h4>
+            <p>Di luar layar kode dan baris kueri, saya memiliki ketertarikan mendalam pada dunia seni visual. Bagi saya, <strong>melukis adalah medium untuk bercerita</strong>—menyampaikan emosi, gagasan, dan sudut pandang yang terkadang tidak cukup diwakili oleh kata-kata.</p>
+            <p style="margin-bottom: 0;">Saya juga sangat menyukai dan mengapresiasi berbagai bentuk karya seni lainnya. Kepekaan terhadap komposisi warna, detail, dan estetika dalam seni turut membantu saya membangun keseimbangan antara logika teknis dan kreativitas visual.</p>
+        </div>
+    </section>
+    <a href="#kontak">Kontak</a>
+<section id="kontak">
+        <h3 class="section-title">Kontak</h3>
+        <div class="card">
+            <p>Tertarik berdiskusi seputar kuliah, pemrograman, atau karya seni? Hubungi saya melalui:</p>
+            <div class="tags" style="margin-top: 15px;">
+                <a href="heriansaputra733@gmail.com" class="btn" style="margin-right: 10px; margin-bottom: 10px;">Email Saya</a>
+                <a href="https://instagram.com/harry.saaa" target="_blank" class="btn" style="background: #334155; color: #f8fafc; margin-bottom: 10px;">Instagram Seni</a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2026 Herian Saputra • Mahasiswa Sistem Informasi Universitas Pamulang.</p>
+    </footer>
+
+</body>
+</html>
